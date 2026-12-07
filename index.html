@@ -3,124 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
     <title>Gexoty</title>
     <link rel="icon" href="assets/logo.png" type="image/png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.gexoty.app/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
-
-    <div class="bg-glow"></div>
-    <canvas id="constellationCanvas"></canvas>
-    
-    <main class="container active" id="main-content">
+    <main class="container" id="main-content">
         <div id="page-content">
-            <header class="stagger-item">
-                <img src="assets/logo.png" alt="Avatar" class="avatar">
-                <h1 class="nickname">Gexoty</h1>
-                <p class="bio">Привет! Я Гекс. Самый обычный пользователь интернета!</p>
-                <div class="status-container">
-                    <div class="discord-card" id="discord-card">
-                        <div class="card-avatar-wrap">
-                            <img id="card-image" src="" alt="Status Image" class="card-image hidden">
-                            <div id="card-equalizer" class="pseudo-equalizer hidden">
-                                <div class="eq-bar"></div>
-                                <div class="eq-bar"></div>
-                                <div class="eq-bar"></div>
-                                <div class="eq-bar"></div>
-                            </div>
-                            <div id="discord-status" class="status-dot"></div>
-                        </div>
-                        <div class="card-info">
-                            <div class="card-header-row">
-                                <span class="card-title">Discord</span>
-                                <span id="status-text">Загрузка...</span>
-                            </div>
-                            <div id="card-details" class="card-details hidden"></div>
-                            <div id="card-state" class="card-state hidden"></div>
-                            <div id="card-progress-wrap" class="card-progress-wrap hidden">
-                                <div class="progress-bar">
-                                    <div id="card-progress-fill" class="progress-fill"></div>
-                                </div>
-                                <div class="progress-time">
-                                    <span id="progress-current">0:00</span>
-                                    <span id="progress-total">0:00</span>
-                                </div>
-                            </div>
-                        </div>
+            <header class="profile panel--bracketed">
+                <div class="profile-main">
+                    <img src="assets/logo.png" alt="Аватар Gexoty" class="avatar">
+                    <div class="profile-copy">
+                        <span class="eyebrow">~/profile</span>
+                        <h1 class="nickname">Gexoty</h1>
+                        <p class="bio">Привет! Я Гекс. Самый обычный пользователь интернета!</p>
                     </div>
                 </div>
+                <section class="discord-card" id="discord-card" aria-label="Статус Discord">
+                    <div class="card-avatar-wrap">
+                        <img id="card-image" alt="" class="card-image hidden">
+                        <div id="card-equalizer" class="pseudo-equalizer hidden" aria-hidden="true">
+                            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                        </div>
+                        <span id="discord-status" class="status-dot" aria-hidden="true"></span>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-header-row">
+                            <span class="card-title">discord.rpc</span>
+                            <span id="status-text" class="status-text" aria-live="polite">Подключение...</span>
+                        </div>
+                        <div id="card-details" class="card-details hidden"></div>
+                        <div id="card-state" class="card-state hidden"></div>
+                        <div id="card-progress-wrap" class="card-progress-wrap hidden">
+                            <div class="progress-track" aria-hidden="true"><div id="card-progress-fill" class="progress-fill"></div></div>
+                            <div class="progress-time"><span id="progress-current">0:00</span><span id="progress-total">0:00</span></div>
+                        </div>
+                    </div>
+                </section>
             </header>
 
-            <div class="social-row stagger-item">
-                <a href="/tg" target="_blank" class="social-link"><i class="fa-brands fa-telegram"></i></a>
-                <a href="/github" target="_blank" class="social-link"><i class="fa-brands fa-github"></i></a>
-                <a href="/steam" target="_blank" class="social-link"><i class="fa-brands fa-steam"></i></a>
-                <a href="/reddit" target="_blank" class="social-link"><i class="fa-brands fa-reddit"></i></a>
-                <a href="/yt" target="_blank" class="social-link"><i class="fa-brands fa-youtube"></i></a>
-                <a href="/twitch" target="_blank" class="social-link"><i class="fa-brands fa-twitch"></i></a>
-                <a href="/ds" target="_blank" class="social-link"><i class="fa-brands fa-discord"></i></a>
-                <a href="/tt" target="_blank" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="/x" target="_blank" class="social-link"><i class="fa-brands fa-twitter"></i></a>
-                <a href="/bsky" target="_blank" class="social-link"><i class="fa-brands fa-bluesky"></i></a>
-                <a href="/lastfm" target="_blank" class="social-link"><i class="fa-brands fa-lastfm"></i></a>
-            </div>
+            <nav class="social-row" aria-label="Основные социальные сети">
+                <a href="gxt.su/tg" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+                <a href="gxt.su/github" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="gxt.su/steam" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Steam"><i class="fa-brands fa-steam" aria-hidden="true"></i></a>
+                <a href="gxt.su/reddit" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Reddit"><i class="fa-brands fa-reddit" aria-hidden="true"></i></a>
+                <a href="gxt.su/yt" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                <a href="gxt.su/twitch" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a>
+                <a href="gxt.su/ds" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+                <a href="gxt.su/tt" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+                <a href="gxt.su/x" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="gxt.su/bsky" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Bluesky"><i class="fa-brands fa-bluesky" aria-hidden="true"></i></a>
+                <a href="gxt.su/lastfm" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Last.fm"><i class="fa-brands fa-lastfm" aria-hidden="true"></i></a>
+            </nav>
 
-            <h2 class="section-title stagger-item">Основное</h2>
-            <div class="bento-grid stagger-item">
-                <a href="#" onclick="loadPage('pc')" class="bento-item featured">
-                    <i class="fa-solid fa-desktop"></i>
-                    <span>Мой Setup</span>
-                    <p>Характеристики моего железа и периферии</p>
-                </a>
-                <a href="https://vless.gxt.su" target="_blank" class="bento-item featured">
-                    <i class="fa-solid fa-key"></i>
-                    <span>Vless ключи</span>
-                    <p>Доступ в интернет без ограничений</p>
-                </a>
-                <a href="https://status.gxt.su" target="_blank" class="bento-item wide">
-                    <i class="fa-solid fa-server"></i>
-                    <span>Статус серверов (Uptime)</span>
-                    <p>Мониторинг доступности моих сервисов в реальном времени</p>
-                </a>
-            </div>
+            <section class="content-section">
+                <div class="section-heading"><div><span class="meta">01 / featured</span><h2>Основное</h2></div></div>
+                <div class="bento-grid">
+                    <a href="#pc" class="bento-item featured"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span>Мой Setup</span><p>Характеристики моего железа и периферии</p><span class="link-arrow" aria-hidden="true">→</span></a>
+                    <a href="https://assethunter.dev" target="_blank" rel="noopener noreferrer" class="bento-item featured"><i class="fa-solid fa-key" aria-hidden="true"></i><span>AssetHunter <small>new</small></span><p>Каталог ассетов для VRChat</p><span class="link-arrow" aria-hidden="true">↗</span></a>
+                    <a href="https://status.hfox.app" target="_blank" rel="noopener noreferrer" class="bento-item wide"><i class="fa-solid fa-server" aria-hidden="true"></i><span>Статус серверов</span><p>Мониторинг доступности моих сервисов в реальном времени</p><span class="link-arrow" aria-hidden="true">↗</span></a>
+                </div>
+            </section>
 
-            <h2 class="section-title stagger-item">Сервисы и Информация</h2>
-            <div class="bento-grid stagger-item">
-                <a href="https://gallery.hornyfox.ru" target="_blank" class="bento-item "><i class="fa-solid fa-image"></i><span>Галерея VRChat</span></a>
-                <a href="https://vrc.gexoty.com" target="_blank" class="bento-item "><i class="fa-solid fa-box-archive"></i><span>Медиа-Архив VRC</span></a>
-                <a href="https://ftp.hornyfox.ru" target="_blank" class="bento-item "><i class="fa-solid fa-folder-open"></i><span>Мой FTP</span></a>
-                <a href="https://adofai.gexoty.com" target="_blank" class="bento-item "><i class="fa-solid fa-music"></i><span>ADOFAI Repo</span></a>
-                <a href="https://mynickname.com/gexoty" target="_blank" class="bento-item "><i class="fa-solid fa-certificate"></i><span>Никнейм</span></a>
-                <a href="https://domains.gexoty.com" target="_blank" class="bento-item "><i class="fa-solid fa-link"></i><span>Мои Домены</span></a>
-                <a href="https://blog.gexoty.link" target="_blank" class="bento-item "><i class="fa-solid fa-sticky-note-o"></i><span>Заметки Гекса</span></a>
-                <a href="https://dalink.to/gexoty" target="_blank" class="bento-item featured "><i class="fa-solid fa-heart"></i><span>Поддержать меня (Донат)</span></a>
-            </div>
+            <section class="content-section">
+                <div class="section-heading"><div><span class="meta">02 / services</span><h2>Сервисы и информация</h2></div></div>
+                <div class="bento-grid services-grid">
+                    <a href="https://gallery.hornyfox.net" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Галерея VRChat</span><span class="link-arrow">↗</span></a>
+                    <a href="https://vrc.gexoty.com" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Медиа-Архив VRC</span><span class="link-arrow">↗</span></a>
+                    <a href="https://ftp.hornyfox.ru" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Мой FTP</span><span class="link-arrow">↗</span></a>
+                    <a href="https://adofai.gexoty.com" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-music" aria-hidden="true"></i><span>ADOFAI Repo</span><span class="link-arrow">↗</span></a>
+                    <a href="https://mynickname.com/gexoty" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>Никнейм</span><span class="link-arrow">↗</span></a>
+                    <a href="https://domains.gexoty.com" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-link" aria-hidden="true"></i><span>Мои домены</span><span class="link-arrow">↗</span></a>
+                    <a href="https://blog.gexoty.com" target="_blank" rel="noopener noreferrer" class="bento-item"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i><span>Заметки Гекса</span><span class="link-arrow">↗</span></a>
+                    <a href="https://dalink.to/gexoty" target="_blank" rel="noopener noreferrer" class="bento-item featured"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Поддержать меня</span><span class="link-arrow">↗</span></a>
+                </div>
+            </section>
 
-            <h2 class="section-title stagger-item">Иные сети и профили</h2>
-            <div class="mini-grid stagger-item">
-                <a href="/vrc" target="_blank" class="mini-item ">VRChat</a>
-                <a href="/osu" target="_blank" class="mini-item ">osu!</a>
-                <a href="/4pda" target="_blank" class="mini-item ">4pda</a>
-                <a href="/fa" target="_blank" class="mini-item ">FurAffinity</a>
-                <a href="/barq" target="_blank" class="mini-item ">BARQ!</a>
-                <a href="/beatleader" target="_blank" class="mini-item ">BeatLeader</a>
-                <a href="/namemc" target="_blank" class="mini-item ">NameMC</a>
-            </div>
+            <section class="content-section">
+                <div class="section-heading"><div><span class="meta">03 / profiles</span><h2>Иные сети и профили</h2></div></div>
+                <div class="mini-grid">
+                    <a href="gxt.su/vrc" target="_blank" rel="noopener noreferrer" class="mini-item">VRChat <span>↗</span></a>
+                    <a href="gxt.su/osu" target="_blank" rel="noopener noreferrer" class="mini-item">osu! <span>↗</span></a>
+                    <a href="gxt.su/4pda" target="_blank" rel="noopener noreferrer" class="mini-item">4pda <span>↗</span></a>
+                    <a href="gxt.su/fa" target="_blank" rel="noopener noreferrer" class="mini-item">FurAffinity <span>↗</span></a>
+                    <a href="gxt.su/barq" target="_blank" rel="noopener noreferrer" class="mini-item">BARQ! <span>↗</span></a>
+                    <a href="gxt.su/beatleader" target="_blank" rel="noopener noreferrer" class="mini-item">BeatLeader <span>↗</span></a>
+                    <a href="gxt.su/namemc" target="_blank" rel="noopener noreferrer" class="mini-item">NameMC <span>↗</span></a>
+                    <a href="gxt.su/blink" target="_blank" rel="noopener noreferrer" class="mini-item">BlinkMap <span>↗</span></a>
+                </div>
+            </section>
 
-            <h2 class="section-title stagger-item">Интересное</h2>
-            <div class="bento-grid stagger-item">
-                <a href="https://youtube.com/watch?v=xvFZjo5PgG0" target="_blank" class="bento-item"><span>Точно не рикролл</span></a>
-                <a href="https://gallery.hornyfox.ru/pictures/2025.09/VRChat_2025-09-26_01-35-54.294_1920x1080.png" target="_blank" class="bento-item"><span>Биба и Боба</span></a>
-                <a href="/unitypackage" target="_blank" class="bento-item"><span>UnityPackage</span></a>
-            </div>
+            <section class="content-section">
+                <div class="section-heading"><div><span class="meta">04 / misc</span><h2>Интересное</h2></div></div>
+                <div class="bento-grid">
+                    <a href="https://cdn.hornyfox.net/public/share/j2suZv28vDgnsPP0KzCsOw" target="_blank" rel="noopener noreferrer" class="bento-item"><span>Точно не рикролл</span><span class="link-arrow">↗</span></a>
+                    <a href="https://cdn.hornyfox.net/gallery/pictures/2025.09/VRChat_2025-09-26_01-35-54.294_1920x1080.png&inline=true" target="_blank" rel="noopener noreferrer" class="bento-item"><span>Биба и Боба</span><span class="link-arrow">↗</span></a>
+                    <a href="https://gxvless.xyz" target="_blank" rel="noopener noreferrer" class="bento-item wide"><span>Vless Ключи</span><span class="link-arrow">↗</span></a>
+                </div>
+            </section>
         </div>
 
-        <footer>
-            © <span id="current-year"></span> Gexoty • <i class="fa-regular fa-clock"></i> <span id="local-time">00:00</span> (MSK)
-        </footer>
+        <footer><span>© <span id="current-year"></span> Gexoty</span><span class="footer-separator">/</span><span><i class="fa-regular fa-clock" aria-hidden="true"></i> <span id="local-time">00:00</span> MSK</span></footer>
     </main>
-
-    <script src="assets/script.js"></script>
+    <script src="assets/script.js?v=3"></script>
 </body>
 </html>
